@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salazar Digital</title>
+    
+    <meta name="theme-color" content="#3E2723">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cafe: #3E2723;
+            --verde: #2E7D32;
+            --crema: #FDFBF7;
+            --blanco: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--crema);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        nav {
+            background: var(--cafe);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h1 { font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+
+        /* HERO SIN IMAGEN (USANDO GRADIENTE) */
+        .hero {
+            height: 50vh;
+            background: linear-gradient(135deg, var(--cafe) 0%, var(--verde) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 10px; }
+        .hero p { font-weight: 300; letter-spacing: 1px; opacity: 0.9; }
+
+        /* CONTENEDOR PRINCIPAL */
+        .main-app {
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .seccion-titulo {
+            margin: 20px 0;
+            border-left: 4px solid var(--verde);
+            padding-left: 10px;
+            color: var(--cafe);
+        }
+
+        /* TARJETAS ESTILO APP */
+        .card {
+            background: var(--blanco);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card:active { transform: scale(0.98); background: #f9f9f9; }
+
+        .icon {
+            font-size: 2rem;
+            background: #f0f4f0;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .card-text h3 { font-size: 1rem; color: var(--cafe); }
+        .card-text p { font-size: 0.8rem; color: #777; }
+
+        /* BOTÓN INSTALAR */
+        #btnInstalar {
+            background: var(--verde);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: none; /* Se activa con el script */
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.8rem;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h1>Salazar Digital</h1>
+        <button id="btnInstalar">Instalar</button>
+    </nav>
+
+    <header class="hero">
+        <h2>Salazar de las Palmas</h2>
+        <p>Tierra de Café y Tradición</p>
+    </header>
+
+    <main class="main-app">
+        
+        <div class="seccion-titulo">
+            <h3>Explorar</h3>
+        </div>
+
+        <a href="#" class="card">
+            <div class="icon">🗿</div>
+            <div class="card-text">
+                <h3>Historia del Cacique</h3>
+                <p>El origen de nuestras raíces y el parque.</p>
+            </div>
+        </a>
+
+        <a href="#" class="card">
+            <div class="icon">☕</div>
+            <div class="card-text">
+                <h3>Cultura Cafetera</h3>
+                <p>Legado de nuestras familias campesinas.</p>
+            </div>
+        </a>
+
+        <a href="#" class="card">
+            <div class="icon">⛪</div>
+            <div class="card-text">
+                <h3>Turismo y Fe</h3>
+                <p>Santuario de Belén y sitios naturales.</p>
+            </div>
+        </a>
+
+        <a href="#" class="card">
+            <div class="icon">🛼</div>
+            <div class="card-text">
+                <h3>Lugares Nuevos</h3>
+                <p>Patinódromo y espacios recreativos.</p>
+            </div>
+        </a>
+
+    </main>
+
+    <footer>
+        <p>Proyecto Hobby - Ivan & Jhoan    </p>
+        <p>Norte de Santander, Colombia</p>
+    </footer>
+
+    <script>
+        // Lógica PWA: Instalación
+        let deferredPrompt;
+        const installBtn = document.getElementById('btnInstalar');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.style.display = 'block';
+        });
+
+        installBtn.addEventListener('click', () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        installBtn.style.display = 'none';
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        });
+
+        // Registrar Service Worker para modo Offline
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>

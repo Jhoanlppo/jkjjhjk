@@ -1,0 +1,15 @@
+{
+  "name": "Salazar Digital",
+  "short_name": "Salazar",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#3E2723",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2933/2933930.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
